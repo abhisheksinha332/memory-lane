@@ -12,9 +12,11 @@ export const loveStory = {
   myName: 'Your Name',
   relationshipStartDate: '',
   firstMeetingDate: '',
+  /** Midnight in India — when the live countdown reaches zero. */
+  celebrationDate: '2027-01-01T00:00:00+05:30',
   theme: {
-    primaryColor: '#ff7eb6',
-    secondaryColor: '#c8a2ff',
+    primaryColor: '#ff7a85',
+    secondaryColor: '#5ed3c3',
   },
   memories: [
     { title: 'The day our story began', date: 'Add your date', description: 'Add a little detail about how your paths first crossed.', note: 'Some beginnings have a way of becoming unexpectedly special.' },
@@ -75,4 +77,14 @@ export const chapterNames = [
   'Little things',
   'Hello, 2027',
   'A little letter',
+]
+
+export const chapterSubtitles = [
+  'A tiny universe, made for you',
+  'The first pages of our story',
+  'Five hidden reasons to find',
+  'A soft little game, no timer',
+  'The things that make you, you',
+  'Our first New Year together',
+  'One last thing from my heart',
 ]

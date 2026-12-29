@@ -16,15 +16,15 @@ function Moon() {
       <group position={[7, 4.5, -7]} scale={0.78}>
         <mesh>
           <sphereGeometry args={[1.55, 48, 48]} />
-          <meshStandardMaterial color="#fae8e1" emissive="#e5b9c4" emissiveIntensity={0.55} roughness={0.82} />
+          <meshStandardMaterial color="#fff1dc" emissive="#f3c59a" emissiveIntensity={0.55} roughness={0.82} />
         </mesh>
         <mesh scale={1.12}>
           <sphereGeometry args={[1.55, 32, 32]} />
-          <meshBasicMaterial color="#ff9ec8" transparent opacity={0.075} />
+          <meshBasicMaterial color="#ffc48a" transparent opacity={0.07} />
         </mesh>
         <mesh rotation={[0.5, 0.2, -0.3]}>
           <torusGeometry args={[1.95, 0.012, 8, 100]} />
-          <meshBasicMaterial color="#f3c3a0" transparent opacity={0.6} />
+          <meshBasicMaterial color="#ffc46b" transparent opacity={0.5} />
         </mesh>
       </group>
     </Float>
@@ -55,17 +55,17 @@ function CameraDrift() {
 function Sky({ compact, showMoon }: { compact: boolean, showMoon: boolean }) {
   return (
     <>
-      <color attach="background" args={['#0b1026']} />
-      <fog attach="fog" args={['#0b1026', 12, 36]} />
+      <color attach="background" args={['#06121c']} />
+      <fog attach="fog" args={['#06121c', 12, 36]} />
       <ambientLight intensity={0.72} />
-      <pointLight position={[4, 3, 1]} color="#ffb9d6" intensity={30} distance={18} />
-      <pointLight position={[-5, -3, -2]} color="#9b83ff" intensity={12} distance={20} />
+      <pointLight position={[4, 3, 1]} color="#ffb59a" intensity={28} distance={18} />
+      <pointLight position={[-5, -3, -2]} color="#4fc4b8" intensity={12} distance={20} />
       <CameraDrift />
-      <Stars radius={70} depth={40} count={compact ? 520 : 1250} factor={2.1} saturation={0.32} fade speed={0.32} />
-      <Sparkles count={compact ? 30 : 70} scale={[20, 12, 12]} size={2.3} speed={0.18} opacity={0.42} color="#ffd88a" />
+      <Stars radius={70} depth={40} count={compact ? 520 : 1250} factor={2.1} saturation={0.15} fade speed={0.32} />
+      <Sparkles count={compact ? 30 : 70} scale={[20, 12, 12]} size={2.3} speed={0.18} opacity={0.42} color="#ffc46b" />
       {showMoon && <Moon />}
-      <Float speed={0.42} rotationIntensity={0.1} floatIntensity={0.18}><SoftCloud position={[-7, -3.7, -8]} tint="#765788" /></Float>
-      <Float speed={0.35} rotationIntensity={0.08} floatIntensity={0.15}><SoftCloud position={[7.5, -4.3, -9]} tint="#59466f" /></Float>
+      <Float speed={0.42} rotationIntensity={0.1} floatIntensity={0.18}><SoftCloud position={[-7, -3.7, -8]} tint="#2f5566" /></Float>
+      <Float speed={0.35} rotationIntensity={0.08} floatIntensity={0.15}><SoftCloud position={[7.5, -4.3, -9]} tint="#264556" /></Float>
     </>
   )
 }
