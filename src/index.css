@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@source "./";
+
+:root {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #fff8f0;
+  background: #0b1026;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --ink: #fff8f0;
+  --muted: #aaa4bd;
+  --rose: #ff7eb6;
+  --lavender: #c8a2ff;
+  --gold: #ffd88a;
+  --line: rgba(255, 242, 249, .105);
+  --serif: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; min-height: 100%; background: #0b1026; }
+body { margin: 0; min-width: 320px; min-height: 100svh; overflow-x: hidden; }
+button, input { font: inherit; }
+button { color: inherit; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+::selection { background: rgba(255, 126, 182, .35); color: white; }
+#root { min-height: 100svh; }
