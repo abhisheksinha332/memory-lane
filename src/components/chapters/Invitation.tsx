@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Hand, Headphones, RotateCcw } from 'lucide-react'
+import { ArrowRight, RotateCcw } from 'lucide-react'
 import { chapterNames, loveStory } from '../../config/loveStory'
 
 export function Invitation({ started, resumeChapter, onBegin, onResume, onRevisit }: { started: boolean, resumeChapter: number, onBegin: () => void, onResume: () => void, onRevisit: () => void }) {
@@ -32,11 +32,11 @@ export function Invitation({ started, resumeChapter, onBegin, onResume, onRevisi
         )}
       </div>
 
-      <ul className="hero-facts" aria-label="About this story">
+      {/* <ul className="hero-facts" aria-label="About this story">
         <li><Clock size={16} /> 6 short chapters · ~5 min</li>
         <li><Hand size={16} /> Tap, drag &amp; explore</li>
         <li><Headphones size={16} /> Sound is optional</li>
-      </ul>
+      </ul> */}
     </div>
   )
 }

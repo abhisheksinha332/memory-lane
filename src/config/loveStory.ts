@@ -95,10 +95,10 @@ export const loveStory = {
     newYearHope: 'And hopefully, the beginning of more beautiful memories.',
     letterIntroClosed: 'There is one more thing I wanted to tell you…',
     letterIntroOpen: 'A few words I wanted you to have.',
-    finalSurprise: '2027 looks prettier with you in it.',
+    finalSurprise: 'You made the end of 2026 beautiful. Now let’s make 2027 unforgettable.',
   },
   finalLetter: `To Suruchi, my sweetest Pumpkin,\n\nOf all the unexpected things 2026 brought into my life, you were my favorite.\n\nIt is funny how someone can enter your life and, in just two months, make so many ordinary moments feel special.\n\nBefore you, I had almost stopped believing in genuine connections and putting effort into people. But somehow, you came into my life and slowly turned my world green again. You reminded me that some people are worth opening your heart to, and I'm really glad I opened mine to you.\n\nI do not know exactly what 2027 has planned for us, but I know one thing... I am really happy that I get to begin it with you.\n\nThank you for the smiles, the conversations, the laughter, and all those little moments that have already become precious to me.\n\nI hope 2027 brings you happiness, peace, success, beautiful surprises, and countless reasons to smile. More than anything, I hope this is the year you turn your dreams into reality. I know you've set some challenging goals for yourself, Pumpkin, but I genuinely believe in you and everything you're capable of achieving. No matter how difficult the journey gets, I'll be cheering for you every step of the way. And selfishly, I hope I get to be part of some of those smiles too.\n\nHappy New Year 2027, my Pumpkin.\n\nI am really glad it is you. ❤️`,
-  backgroundMusic: '',
+  backgroundMusic: '/audio/quiet-moments.wav',
 }
 
 export const chapterNames = [
