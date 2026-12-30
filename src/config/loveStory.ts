@@ -23,37 +23,37 @@ export const loveStory = {
     title: 'The day our story began',
     description: 'I know you noticed me before I noticed you, but this was the day we captured our very first picture together. Little did I know that this simple moment would become the beginning of something so special.',
     note: 'Some beginnings have a way of becoming unexpectedly special.',
-    photo: '/1.png'
+    photo: '/memories/1.jpg'
   },
   {
     title: 'Our first conversation',
     description: 'We had talked so many times before, but this day was different. It was the first time you told me that our vibes matched, and honestly, hearing that made me happier than you probably realized.',
     note: 'I am so glad we never stopped talking.',
-    photo: '/2.png'
+    photo: '/memories/2.jpg'
   },
   {
     title: 'A smile I still remember',
     description: 'Every time I look at this picture, I cannot help but smile. I still remember how you were trying to make me laugh while I was being all shy. It is one of those little moments that will always make me happy.',
     note: 'You have this beautiful way of making even ordinary moments special.',
-    photo: '/3-landscape-v2.png'
+    photo: '/memories/3-landscape-v2.jpg'
   },
   {
     title: 'A little moment, just ours',
     description: 'I still remember this moment so clearly. Our very first picture together as a couple, a simple memory that has somehow become one of my favorites.',
     note: 'Sometimes the smallest moments find the biggest place in our hearts.',
-    photo: '/4.png'
+    photo: '/memories/4.jpg'
   },
   {
     title: 'One of my favorite memories',
     description: 'I still remember how surprised we both were when we saw this picture. We honestly could not believe how beautifully it turned out! And now, every time I see it, I remember how happy that moment felt.',
     note: 'Here is to capturing a thousand more beautiful moments together.',
-    photo: '/5.png'
+    photo: '/memories/5.jpg'
   },
   {
     title: 'Two months of us',
     description: 'These past two months have given me memories that I will always hold close to my heart. After such a long time, I have finally found someone with whom I can share my random thoughts, my feelings, my happiness, and even my worries without hesitation. I never expected someone to become this special to me in such a short time, but here you are, making my days a little brighter and my life a little more beautiful.',
     note: 'It has only been two months, but I already know these memories mean so much to me. And I cannot wait to make many more with you.',
-    photo: '/6.png'
+    photo: '/memories/6.jpg'
   }
 ] as Memory[],
  appreciationMessages: [

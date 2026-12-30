@@ -1,10 +1,37 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, Check, ChevronLeft, ChevronRight, ImageIcon } from 'lucide-react'
 import { loveStory } from '../../config/loveStory'
 import { useStoryStore } from '../../store/useStoryStore'
 import { ChapterHeader, Overlay } from '../ui'
 
 const total = loveStory.memories.length
+
+function MemoryPhoto({ photo, title }: { photo?: string, title: string }) {
+  const [loaded, setLoaded] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  return (
+    <>
+      {photo && !failed && (
+        <img
+          className={loaded ? '' : 'is-loading'}
+          src={photo}
+          alt={title}
+          decoding="async"
+          fetchPriority="high"
+          onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
+        />
+      )}
+      {(!photo || !loaded || failed) && (
+        <span className="memory-media-empty">
+          <ImageIcon size={28} />
+          <small>{!photo ? 'Add a photo in loveStory.ts' : failed ? 'This photo could not be loaded.' : 'Loading photo...'}</small>
+        </span>
+      )}
+    </>
+  )
+}
 
 export function Memories({ onOpen }: { onOpen: (index: number) => void }) {
   const viewed = useStoryStore((state) => state.viewedMemories)
@@ -45,6 +72,15 @@ export function MemorySheet({ index, open, onClose, onNavigate }: { index: numbe
 
   useEffect(() => {
     if (!open) return
+    const nextPhoto = loveStory.memories[index + 1]?.photo
+    if (!nextPhoto) return
+    const image = new Image()
+    image.decoding = 'async'
+    image.src = nextPhoto
+  }, [index, open])
+
+  useEffect(() => {
+    if (!open) return
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'ArrowLeft' && !isFirst) onNavigate(index - 1)
       if (event.key === 'ArrowRight' && !isLast) onNavigate(index + 1)
@@ -56,7 +92,7 @@ export function MemorySheet({ index, open, onClose, onNavigate }: { index: numbe
   return (
     <Overlay open={open} onClose={onClose} labelledBy="memory-title" className="memory-sheet" closeLabel="Close memory">
       <div className="memory-media">
-        {memory.photo ? <img src={memory.photo} alt={memory.title} /> : <span className="memory-media-empty"><ImageIcon size={28} /><small>Add a photo in loveStory.ts</small></span>}
+        <MemoryPhoto key={index} photo={memory.photo} title={memory.title} />
         <span className="memory-badge">{index + 1} of {total}</span>
       </div>
       <div className="sheet-body">
