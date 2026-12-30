@@ -49,7 +49,7 @@ function useChapterStatus(): { canContinue: boolean, complete?: boolean, hint: s
     case 5:
       return { canContinue: celebrated, hint: celebrated ? 'Happy New Year!' : 'Start the celebration to continue' }
     case 6:
-      return { canContinue: true, complete: letterOpen, hint: letterOpen ? 'The end — for now ♥' : 'Open your letter above' }
+      return { canContinue: true, complete: letterOpen, hint: letterOpen ? 'To be continued... with you ♥' : 'Open your letter above' }
     default:
       return { canContinue: true, hint: '' }
   }
