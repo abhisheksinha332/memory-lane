@@ -136,9 +136,38 @@ function App() {
     const audio = audioRef.current
     if (!audio) return
     audio.volume = volume
-    if (soundOn && started) void audio.play().catch(() => undefined)
-    else audio.pause()
-  }, [soundOn, started, volume])
+  }, [volume])
+
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    if (!soundOn || !started) {
+      audio.pause()
+      return
+    }
+    const resume = () => {
+      if (audio.paused) void audio.play().catch(() => undefined)
+    }
+    const resumeWhenVisible = () => { if (!document.hidden) resume() }
+    resume()
+    // Browsers may require a fresh gesture after blocking or interrupting playback.
+    document.addEventListener('pointerdown', resume)
+    document.addEventListener('keydown', resume)
+    document.addEventListener('visibilitychange', resumeWhenVisible)
+    return () => {
+      document.removeEventListener('pointerdown', resume)
+      document.removeEventListener('keydown', resume)
+      document.removeEventListener('visibilitychange', resumeWhenVisible)
+    }
+  }, [soundOn, started])
+
+  const playFromGesture = () => {
+    if (audioRef.current) void audioRef.current.play().catch(() => undefined)
+  }
+  const changeSound = (enabled: boolean) => {
+    if (enabled && started) playFromGesture()
+    setSound(enabled)
+  }
 
   const goTo = (index: number) => { setChapter(index); setDrawerOpen(false) }
   const goNext = () => {
@@ -154,7 +183,7 @@ function App() {
   return (
     <div className={`app ${motionOff ? 'motion-off' : ''}`} style={{ '--rose': loveStory.theme.primaryColor, '--teal': loveStory.theme.secondaryColor } as CSSProperties}>
       <Suspense fallback={<div className="sky-fallback" aria-hidden="true" />}><NightSky showMoon={false} staticMode={motionOff} /></Suspense>
-      {loveStory.backgroundMusic && <audio ref={audioRef} src={loveStory.backgroundMusic} loop preload="none" />}
+      {loveStory.backgroundMusic && <audio ref={audioRef} src={loveStory.backgroundMusic} loop preload="auto" />}
       <a className="skip-link" href="#story">Skip to story</a>
       <p className="sr-only" aria-live="polite">Chapter {chapter + 1} of {chapterNames.length}: {chapterNames[chapter]}</p>
 
@@ -171,7 +200,7 @@ function App() {
               <ChevronDown size={16} />
             </button>
           )}
-          <button className="icon-button" type="button" onClick={() => setSound(!soundOn)} aria-label={soundOn ? 'Mute sound' : 'Turn sound on'} aria-pressed={!soundOn}>
+          <button className="icon-button" type="button" onClick={() => changeSound(!soundOn)} aria-label={soundOn ? 'Mute sound' : 'Turn sound on'} aria-pressed={!soundOn}>
             {soundOn ? <Volume2 size={19} /> : <VolumeX size={19} />}
           </button>
           <button className="icon-button" type="button" onClick={() => setSettingsOpen(true)} aria-label="Settings" aria-haspopup="dialog"><Settings2 size={19} /></button>
@@ -205,7 +234,7 @@ function App() {
               exit={motionOff ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: motionOff ? 0 : 0.3, ease: 'easeOut' }}
             >
-              {chapter === 0 && <Invitation started={started} resumeChapter={unlocked} onBegin={() => { feedback(700); advance() }} onResume={() => setChapter(unlocked)} onRevisit={() => setChapter(1)} />}
+              {chapter === 0 && <Invitation started={started} resumeChapter={unlocked} onBegin={() => { if (soundOn) playFromGesture(); feedback(700); advance() }} onResume={() => setChapter(unlocked)} onRevisit={() => setChapter(1)} />}
               {chapter === 1 && <Memories onOpen={openMemory} />}
               {chapter === 2 && <Garden />}
               {chapter === 3 && <StarGame />}
@@ -255,7 +284,7 @@ function App() {
         <div className="sheet-body">
           <h2 id="settings-title">Settings</h2>
           <div className="settings-group">
-            <Switch checked={soundOn} onChange={setSound} label="Sound" description="Soft chimes when you tap things" icon={soundOn ? <Volume2 size={18} /> : <VolumeX size={18} />} />
+            <Switch checked={soundOn} onChange={changeSound} label="Sound" description="Background music and soft tap sounds" icon={soundOn ? <Volume2 size={18} /> : <VolumeX size={18} />} />
             <label className={`setting-row volume-row ${soundOn ? '' : 'is-disabled'}`}>
               <span className="setting-copy"><strong>Volume</strong><small>{Math.round(volume * 100)}%</small></span>
               <input type="range" min="0" max="1" step="0.05" value={volume} disabled={!soundOn} onChange={(event) => setVolume(Number(event.target.value))} onPointerUp={() => feedback()} style={{ '--value': `${volume * 100}%` } as CSSProperties} />

@@ -1,5 +1,5 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Component, useEffect, type ErrorInfo, type ReactNode } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Float, Sparkles, Stars } from '@react-three/drei'
 import { useReducedMotion } from 'framer-motion'
 
@@ -52,6 +52,21 @@ function CameraDrift() {
   return null
 }
 
+function SkyFrameLimiter({ staticMode }: { staticMode: boolean }) {
+  const invalidate = useThree((state) => state.invalidate)
+  useEffect(() => {
+    if (staticMode) return
+    const tick = () => { if (!document.hidden) invalidate() }
+    const timer = window.setInterval(tick, 1000 / 30)
+    document.addEventListener('visibilitychange', tick)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', tick)
+    }
+  }, [invalidate, staticMode])
+  return null
+}
+
 function Sky({ compact, showMoon }: { compact: boolean, showMoon: boolean }) {
   return (
     <>
@@ -61,7 +76,7 @@ function Sky({ compact, showMoon }: { compact: boolean, showMoon: boolean }) {
       <pointLight position={[4, 3, 1]} color="#ffb59a" intensity={28} distance={18} />
       <pointLight position={[-5, -3, -2]} color="#4fc4b8" intensity={12} distance={20} />
       <CameraDrift />
-      <Stars radius={70} depth={40} count={compact ? 520 : 1250} factor={2.1} saturation={0.15} fade speed={0.32} />
+      <Stars radius={70} depth={40} count={compact ? 300 : 750} factor={2.1} saturation={0.15} fade speed={0.32} />
       <Sparkles count={compact ? 30 : 70} scale={[20, 12, 12]} size={2.3} speed={0.18} opacity={0.42} color="#ffc46b" />
       {showMoon && <Moon />}
       <Float speed={0.42} rotationIntensity={0.1} floatIntensity={0.18}><SoftCloud position={[-7, -3.7, -8]} tint="#2f5566" /></Float>
@@ -77,7 +92,8 @@ export function NightSky({ showMoon, staticMode }: { showMoon: boolean, staticMo
     <div className="sky-layer" aria-hidden="true">
       <div className="sky-css-fallback" />
       <SceneBoundary>
-        <Canvas camera={{ position: [0, 0, 12], fov: 48 }} dpr={compact ? [1, 1.1] : [1, 1.35]} frameloop={reducedMotion || staticMode ? 'demand' : 'always'} gl={{ alpha: false, antialias: false }}>
+        <Canvas camera={{ position: [0, 0, 12], fov: 48 }} dpr={compact ? 1 : [1, 1.25]} frameloop="demand" gl={{ alpha: false, antialias: false, powerPreference: 'low-power' }}>
+          <SkyFrameLimiter staticMode={Boolean(reducedMotion || staticMode)} />
           <Sky compact={compact} showMoon={showMoon} />
         </Canvas>
       </SceneBoundary>
