@@ -28,31 +28,80 @@ function useChapterStatus(): { canContinue: boolean, complete?: boolean, hint: s
   const celebrated = useStoryStore((state) => state.celebrated)
   const letterOpen = useStoryStore((state) => state.letterOpen)
 
-  switch (chapter) {
-    case 1: {
-      const total = loveStory.memories.length
-      return { canContinue: true, hint: viewed === 0 ? 'Tap a memory to open it' : viewed === total ? 'All memories opened' : `${viewed} of ${total} opened · continue anytime` }
+switch (chapter) {
+  case 1: {
+    const total = loveStory.memories.length
+    return {
+      canContinue: true,
+      hint: viewed === 0
+        ? 'Tap a memory to relive it ♥'
+        : viewed === total
+        ? 'Every beautiful memory revisited ♥'
+        : `${viewed} of ${total} memories opened · Continue anytime`
     }
-    case 2: {
-      const left = loveStory.hiddenMessages.length - finds
-      return { canContinue: left === 0, hint: left === 0 ? 'All reasons found!' : `Find ${plural(left, 'more reason')} to continue` }
-    }
-    case 3: {
-      const left = STARS_TO_WIN - score
-      return { canContinue: left <= 0, hint: left <= 0 ? 'All stars caught!' : `Catch ${plural(left, 'more star')} to continue` }
-    }
-    case 4: {
-      const left = loveStory.appreciationMessages.length - hearts
-      if (!giftOpen) return { canContinue: false, hint: 'Open the gift to continue' }
-      return { canContinue: left === 0, hint: left === 0 ? 'Every note opened!' : `Open ${plural(left, 'more note')} to continue` }
-    }
-    case 5:
-      return { canContinue: celebrated, hint: celebrated ? 'Happy New Year!' : 'Start the celebration to continue' }
-    case 6:
-      return { canContinue: true, complete: letterOpen, hint: letterOpen ? 'To be continued... with you ♥' : 'Open your letter above' }
-    default:
-      return { canContinue: true, hint: '' }
   }
+
+  case 2: {
+    const left = loveStory.hiddenMessages.length - finds
+    return {
+      canContinue: left === 0,
+      hint: left === 0
+        ? 'You found all my little secrets! ♥'
+        : `Discover ${plural(left, 'more little secret')} to continue`
+    }
+  }
+
+  case 3: {
+    const left = STARS_TO_WIN - score
+    return {
+      canContinue: left <= 0,
+      hint: left <= 0
+        ? 'You caught all the stars! ✨'
+        : `Catch ${plural(left, 'more star')} to continue`
+    }
+  }
+
+  case 4: {
+    const left = loveStory.appreciationMessages.length - hearts
+
+    if (!giftOpen) {
+      return {
+        canContinue: false,
+        hint: 'A little surprise awaits... Open your gift ♥'
+      }
+    }
+
+    return {
+      canContinue: left === 0,
+      hint: left === 0
+        ? 'So many little reasons to adore you ♥'
+        : `Uncover ${plural(left, 'more reason')} I adore you`
+    }
+  }
+
+  case 5:
+    return {
+      canContinue: celebrated,
+      hint: celebrated
+        ? 'Here’s to a beautiful 2027 together! ♥'
+        : 'Let’s welcome 2027 together! ✨'
+    }
+
+  case 6:
+    return {
+      canContinue: true,
+      complete: letterOpen,
+      hint: letterOpen
+        ? 'To be continued... with you ♥'
+        : 'One last little surprise... Open your letter ♥'
+    }
+
+  default:
+    return {
+      canContinue: true,
+      hint: ''
+    }
+}
 }
 
 function App() {
