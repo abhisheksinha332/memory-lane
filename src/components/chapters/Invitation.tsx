@@ -32,11 +32,11 @@ export function Invitation({ started, resumeChapter, onBegin, onResume, onRevisi
         )}
       </div>
 
-      {/* <ul className="hero-facts" aria-label="About this story">
+      <ul className="hero-facts" aria-label="About this story">
         <li><Clock size={16} /> 6 short chapters · ~5 min</li>
         <li><Hand size={16} /> Tap, drag &amp; explore</li>
         <li><Headphones size={16} /> Sound is optional</li>
-      </ul> */}
+      </ul>
     </div>
   )
 }
