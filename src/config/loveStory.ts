@@ -69,7 +69,7 @@ export const loveStory = {
   'The way you remember little things about me',
 ],
   hiddenMessages: [
-  'Just so you know, you make my boring days a lot less boring.',
+  'You make my days brighter, my smiles bigger, and my heart a little happier.',
   'Not gonna lie, seeing your name on my screen still makes me smile like an idiot.',
   'Two months ago, I had no idea you would become this special to me.',
   'Every little thing I learn about you makes me like you a little more.',
