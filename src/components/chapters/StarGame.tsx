@@ -139,7 +139,7 @@ export function StarGame() {
               <motion.div className="game-complete" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }}>
                 <PartyPopper size={30} />
                 <strong>All {STARS_TO_WIN} stars caught!</strong>
-                <span>You caught every star, Pumpkin, but somehow you stole my heart too. ♥</span>
+                <span>Among a million stars, you're still the one I'd wish for. ♥</span>
               </motion.div>
             )}
           </div>
